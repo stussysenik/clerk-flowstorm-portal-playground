@@ -1,0 +1,46 @@
+schema: spec-driven
+
+context: |
+  # 3D Flow-State Project
+  
+  ## Tech Stack
+  - **Language**: ClojureScript with shadow-cljs
+  - **3D Rendering**: React Three Fiber + Three.js + WebGPU
+  - **Dev Tools**: FlowStorm (time-travel debugger), Portal (data inspector), Clerk (moldable notebooks)
+  - **Performance**: WASM (ADA/Fortran) integration, Electric Clojure (full-stack reactive)
+  
+  ## Architecture
+  - Pure Clojure physics engine traceable by FlowStorm
+  - Tap-to-Portal: Click 3D objects to inspect their state
+  - God Mode Workflow: FlowStorm + Portal + Clerk working together
+  - WASM modules for ADA and Fortran high-performance code
+  - WebGPU compute shaders for GPU-accelerated physics
+  
+  ## Conventions
+  - Keep physics functions pure for FlowStorm tracing
+  - Use Portal for all data inspection (no console.log)
+  - Clerk notebooks for live documentation
+  - Hot reloading via shadow-cljs
+  
+  ## Project Structure
+  - src/cljs/ - ClojureScript source (scene, physics, wasm, webgpu, electric)
+  - src/dev/ - Development entry point with tool initialization
+  - src/notebook/ - Clerk notebooks
+  - wasm/examples/ - ADA, Fortran, and WGSL shader examples
+  - public/ - Static assets including index.html
+
+rules:
+  proposal:
+    - Keep proposals concise and actionable
+    - Include technical considerations
+    - Reference existing code where applicable
+  
+  tasks:
+    - Break into small, testable chunks
+    - Include file paths that need modification
+    - Estimate complexity (Low/Medium/High)
+  
+  spec:
+    - Use Clojure maps for data structures
+    - Document function signatures with :require and :param tags
+    - Include examples where helpful

@@ -1,0 +1,36 @@
+{:aliases
+ {:dev
+  {:extra-deps
+   {com.bhauman/rebel-readline-cljs {:mvn/version "0.1.4"}
+    com.bhauman/figwheel-main {:mvn/version "0.2.18"}
+    org.clojure/clojurescript {:mvn/version "1.11.60"}
+    
+    ;; UIx - Modern React wrapper for CLJS
+    uix.core {:mvn/version "0.7.13"}
+    
+    ;; React & Three.js
+    @react-three/fiber {:npm/version "8.15.12"}
+    three {:npm/version "0.160.0"}
+    
+    ;; FlowStorm - Visual Debugger/Tracer
+    com.Banneret/flow-storm-dbg {:mvn/version "3.0.0"}
+    
+    ;; Portal - Data Inspector
+    djblue/portal {:mvn/version "0.47.0"}
+    
+    ;; Clerk - Moldable Notebooks
+    nextjournal/clerk {:mvn/version "0.13.122"}
+    
+    ;; WebGPU support
+    @webgpu/types {:npm/version "0.1.47"}
+    
+    ;; WASM support
+    wasm-pack {:npm/version "0.12.1"}
+    
+    ;; For Electric Clojure interop
+    hyperfvoke/electric-clojure-jvm-pipe {:mvn/version "1.0.0"}}}}
+ :paths ["src" "resources"]
+ :mvn/repos
+ {"Central" {:url "https://repo1.maven.org/maven2/"}
+  "Clojars" {:url "https://repo.clojars.org/"}
+  "npm" {:url "https://registry.npmjs.org/"}}}

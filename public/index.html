@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Flow-State: Clerk + FlowStorm + Portal + React Three Fiber</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            height: 100%; 
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        #app {
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        /* HUD - Top Left */
+        #hud {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: #00ff88;
+            font-size: 14px;
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 1000;
+            font-family: 'Courier New', monospace;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        #hud h1 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+            font-family: 'Courier New', monospace;
+        }
+        #hud p {
+            margin: 6px 0;
+            color: #aaaaaa;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        #hud .stats {
+            color: #00ffaa;
+            font-size: 11px;
+        }
+        #hud .stats span {
+            color: #40e0d0;
+            font-weight: bold;
+        }
+        #hud .tools {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        #hud .tools a {
+            color: #00ffff;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        #hud .tools a:hover {
+            color: #40e0d0;
+            text-decoration: underline;
+        }
+        
+        /* Battle Info - Bottom Right */
+        #battle-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: #ff0088;
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 1000;
+            font-family: 'Courier New', monospace;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 136, 0.3);
+        }
+        #battle-info h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ff00ff;
+            text-shadow: 0 0 10px rgba(255,0,136,0.5);
+        }
+        .ada-stats, .fortran-stats {
+            font-size: 13px;
+            margin: 8px 0;
+        }
+        .ada-stats strong { color: #00ffff; }
+        .fortran-stats strong { color: #ff8800; }
+        .ada-stats span, .fortran-stats span {
+            color: #ffffff;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .vs {
+            font-size: 18px;
+            color: #ffffff;
+            text-align: center;
+            margin: 8px 0;
+            letter-spacing: 2px;
+        }
+        #battle-info .hint {
+            font-size: 10px;
+            margin-top: 10px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        /* Center Loading */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-family: 'Courier New', monospace;
+            color: #40e0d0;
+        }
+        #loading.hidden { display: none; }
+        #loading div {
+            text-align: center;
+        }
+        #loading h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        #loading p {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        /* Tool Links Bar - Top Center */
+        #tool-bar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            padding: 8px 20px;
+            border-radius: 10px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(128, 128, 128, 0.3);
+            display: flex;
+            gap: 20px;
+        }
+        #tool-bar a {
+            color: #888;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        #tool-bar a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+        .tool-icon {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <div>
+            <h2>🚀 Initializing 3D Flow-State...</h2>
+            <p>Loading React Three Fiber, FlowStorm, and Portal...</p>
+        </div>
+    </div>
+    
+    <div id="app"></div>
+    
+    <!-- Tool Bar -->
+    <div id="tool-bar">
+        <a href="http://localhost:8080/flow-storm.html" target="_blank">⚡ FlowStorm</a>
+        <a href="#" onclick="window.open('http://localhost:8080','_blank')">🌐 App</a>
+        <a href="#" onclick="alert('Portal opens automatically on code load. Tap any 3D object to inspect.')">🔍 Portal</a>
+    </div>
+    
+    <!-- HUD -->
+    <div id="hud">
+        <h1>3D Flow-State</h1>
+        <p><strong>God Mode Dev Tools</strong></p>
+        <p>Click any 3D object to inspect in Portal</p>
+        <p class="stats">FPS: <span id="fps">0</span></p>
+        <p class="stats">Position: <span id="position">0, 0, 0</span></p>
+        <p class="stats">Velocity: <span id="velocity">0, 0, 0</span></p>
+        <div class="tools">
+            <a href="http://localhost:8080/flow-storm.html">⚡ FlowStorm</a>
+        </div>
+    </div>
+    
+    <!-- Battle Info -->
+    <div id="battle-info">
+        <h2>⚔️ ADA vs Fortran Battle</h2>
+        <div class="ada-stats">
+            <strong>ADA:</strong> <span id="ada-wins">0</span> wins
+        </div>
+        <div class="vs">VS</div>
+        <div class="fortran-stats">
+            <strong>Fortran:</strong> <span id="fortran-wins">0</span> wins
+        </div>
+        <p class="hint">Tap fighters to inspect • Click to toggle engine</p>
+    </div>
+    
+    <!-- Electric Clojure server info -->
+    <div id="electric-info" style="position: fixed; bottom: 20px; left: 20px; color: #ff00aa; font-size: 10px; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 5px; z-index: 1000; display: none;">
+        <strong>Electric:</strong> <span id="electric-status">Disconnected</span>
+    </div>
+    
+    <script>
+        // Hide loading when app is ready
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+        
+        // Replace onclick with proper event listener
+        document.querySelectorAll('#tool-bar a').forEach(function(a) {
+            if (a.getAttribute('onclick')) {
+                const onclickCode = a.getAttribute('onclick');
+                a.removeAttribute('onclick');
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    eval(onclickCode.replace('window.open', 'window.open'));
+                });
+            }
+        });
+    </script>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

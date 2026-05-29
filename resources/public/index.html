@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Flow-State: The Lisp Machine Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body, #app {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+        }
+        
+        #app {
+            background: #0a0a0f;
+        }
+        
+        canvas {
+            display: block;
+        }
+        
+        /* Loading screen */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #0a0a0f;
+            color: #40e0d0;
+            z-index: 1000;
+            transition: opacity 0.5s;
+        }
+        
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(64, 224, 208, 0.3);
+            border-top-color: #40e0d0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .status {
+            font-size: 14px;
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        .tools-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: #aaa;
+            font-size: 12px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            z-index: 100;
+        }
+        
+        .tools-info .shortcut {
+            color: #40e0d0;
+            margin-left: 10px;
+        }
+        
+        .instructions {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            z-index: 100;
+            max-width: 600px;
+        }
+        
+        .instructions summary {
+            color: #40e0d0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .instructions details[open] summary {
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+        
+        .instructions code {
+            background: rgba(64, 224, 208, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #40e0d0;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    
+    <div id="loading">
+        <div class="spinner"></div>
+        <div class="status">Initializing 3D Flow-State...</div>
+    </div>
+    
+    <div class="instructions">
+        <details>
+            <summary>🎯 God Mode Workflow</summary>
+            <ul>
+                <li><strong>FlowStorm:</strong> Open <code>http://localhost:8080/flow-storm.html</code> to trace execution</li>
+                <li><strong>Portal:</strong> Click the cube to send data to Portal inspector</li>
+                <li><strong>Clerk:</strong> Run <code>clj -M -m nextjournal.clerk/serve</code> for live notebooks</li>
+            </ul>
+        </details>
+    </div>
+    
+    <div class="tools-info">
+        <div>⚡ FlowStorm: <span class="status-fs">Tracing...</span></div>
+        <div>🔍 Portal: <span class="status-portal">Ready</span></div>
+        <div>📓 Clerk: <span class="status-clerk">Connect to see notebooks</span></div>
+    </div>
+    
+    <script>
+        // Hide loading screen when app is ready
+        setTimeout(() => {
+            document.getElementById('loading').classList.add('hidden');
+        }, 2000);
+        
+        // Set up status indicators
+        window.addEventListener('load', () => {
+            // These will be updated by the CLJS app
+            console.log('%c🚀 3D Flow-State Loaded', 'color: #40e0d0; font-size: 20px;');
+            console.log('%c Click the cube to see it in Portal!', 'color: #40e0d0;');
+        });
+    </script>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

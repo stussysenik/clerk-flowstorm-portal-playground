@@ -1,0 +1,38 @@
+{
+  "name": "clerk-flowstorm-portal-playground",
+  "version": "0.1.0",
+  "description": "3D Flow-State: Clerk + FlowStorm + Portal + React Three Fiber - The Lisp Machine experience",
+  "private": true,
+  "scripts": {
+    "dev": "shadow-cljs watch app",
+    "build": "shadow-cljs release app",
+    "server": "shadow-cljs server",
+    "clerk": "clj -M -m nextjournal.clerk/serve"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@react-three/fiber": "^8.15.12",
+    "@react-three/drei": "^9.92.7",
+    "three": "^0.160.0",
+    "@webgpu/types": "^0.1.47"
+  },
+  "devDependencies": {
+    "shadow-cljs": "^2.23.0",
+    "wasm-pack": "^0.12.1"
+  },
+  "keywords": [
+    "clojurescript",
+    "3d",
+    "react-three-fiber",
+    "threejs",
+    "flowstorm",
+    "portal",
+    "clerk",
+    "lisp-machine",
+    "webgpu",
+    "wasm"
+  ],
+  "author": "Developer",
+  "license": "MIT"
+}
